@@ -99,5 +99,12 @@
             <argument type="service" id="order.repository"/>
         </service>
 
+        <!-- Keeps GrootBot's affiliateCode from overwriting a third-party
+             affiliate/campaign code already in the shop session (runs just
+             before Shopware's AffiliateTrackingListener). -->
+        <service id="Voltimax\Chat\Subscriber\AffiliateGuardSubscriber">
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
     </services>
 </container>
