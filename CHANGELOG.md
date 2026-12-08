@@ -7,6 +7,21 @@
 > repository (also reported by its `/health` endpoint). CI enforces this for
 > all versions after 2.9.1.
 
+## 2.16.1
+
+**Backend:** requires voltimax-ai-service >= v1.3.0
+
+### Fixed
+- GrootBot's affiliate code no longer overrides third-party attribution:
+  new AffiliateGuardSubscriber (kernel.controller @ -20, just before
+  Shopware's AffiliateTrackingListener @ -21) strips
+  affiliateCode/campaignCode=GrootBot from the request when the shop
+  session already holds a different, non-empty code. A customer arriving
+  via a Google Ads / partner link who then clicks a chat recommendation
+  keeps the partner's attribution on the order; GrootBot only claims
+  sessions nobody else has claimed. Third-party codes keep Shopware's
+  native last-touch behavior.
+
 ## 2.16.0
 
 **Backend:** requires voltimax-ai-service >= v1.3.0
